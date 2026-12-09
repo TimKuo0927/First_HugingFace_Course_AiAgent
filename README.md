@@ -2,7 +2,25 @@
 
 A personal AI Agent project built with [Hugging Face smolagents](https://github.com/huggingface/smolagents), powered by a locally hosted **Qwen2:7B** model through [Ollama](https://ollama.com/).
 
-This project is based on **Unit 1 of the Hugging Face Agents Course**. It explores how to build an AI agent that can reason, execute Python code, and use custom tools through a Gradio web interface.
+This project is based on **Unit 1 of the Hugging Face Agents Course**. I modified the original course example to explore how an AI Agent can run locally using a locally hosted language model.
+
+The project demonstrates how an AI Agent can reason, execute Python code, and use custom tools through a Gradio web interface.
+
+## Project Background & Learning Objectives
+
+This project is based on the official [Hugging Face Agents Course – Unit 1: Let's Create Our First Agent Using smolagents](https://huggingface.co/learn/agents-course/unit1/tutorial).
+
+Rather than building an AI Agent framework from scratch, I modified the original course example to explore local AI Agent deployment and model integration.
+
+The main modification was replacing the original cloud-based model inference approach with **Ollama**, using **Qwen2:7B** as the local language model. I also integrated **LiteLLM** with **smolagents** to enable the Agent to interact with the local model.
+
+Through this project, I aimed to:
+
+- Understand the basic architecture and workflow of AI Agents using `smolagents`.
+- Learn how to deploy and run a Large Language Model (LLM) locally with Ollama.
+- Modify the model integration to connect `smolagents` with a locally hosted model through LiteLLM.
+- Understand how AI Agents use tools to extend their capabilities.
+- Gain practical experience in integrating different AI frameworks and development tools.
 
 ## Features
 
@@ -11,7 +29,6 @@ This project is based on **Unit 1 of the Hugging Face Agents Course**. It explor
 - **Model Integration:** Connect to Ollama through `LiteLLMModel`.
 - **Custom Tool:** Includes a time zone tool that retrieves the current local time in a specified time zone.
 - **Web Interface:** Interact with the agent through a Gradio interface.
-- **Custom Prompts:** Supports customized agent prompt templates.
 
 ## Tech Stack
 
@@ -50,6 +67,38 @@ Before running this project, make sure you have:
 - Ollama
 - Qwen2:7B model
 
+## Installation & Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/TimKuo0927/First_HugingFace_Course_AiAgent.git
+cd First_HugingFace_Course_AiAgent
+```
+
+### 2. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Install and Run Ollama
+
+Download Ollama from its [official website](https://ollama.com/).
+
+Pull the Qwen2:7B model:
+
+```bash
+ollama pull qwen2:7b
+```
+
+Make sure the Ollama server is running before starting the application.
+
+### 4. Run the Application
+
+```bash
+python app.py
+```
 
 ## Model Configuration
 
@@ -80,26 +129,33 @@ The model runs locally, so no Hugging Face Inference API token is required for t
 - This project is not directly deployable to a cloud hosting platform without configuring a remotely accessible model endpoint or another inference solution.
 - Do not upload API keys, access tokens, credentials, or private configuration files to this public repository.
 
-## Learning Objectives
+## Learning Outcomes
 
-This project is part of my journey in learning AI agent development.
+Through this implementation, I gained a better understanding of how AI Agents interact with language models and external tools.
 
-Through this project, I explored:
+I also learned that running an AI Agent locally requires additional configuration and integration between the model, framework, and development environment.
 
-- Building agents with `smolagents`.
-- Connecting local language models with Ollama.
-- Using `LiteLLMModel` for model integration.
-- Creating custom Python tools.
-- Configuring agent prompts.
-- Building interactive applications with Gradio.
-- Debugging Python package and framework compatibility issues.
+In particular, this project helped me explore:
+
+- The relationship between AI Agents and Large Language Models.
+- How local LLM deployment works with Ollama.
+- How `LiteLLMModel` connects a model to the `smolagents` framework.
+- How custom Python tools extend an Agent's capabilities.
+- How to integrate different frameworks into a working application.
+- How to identify and troubleshoot Python package and framework compatibility issues.
+
+This project focuses on **learning through modification, local model deployment, and framework integration**, rather than developing an entirely new AI Agent system from scratch.
+
+## References
+
+- [Hugging Face Agents Course – Unit 1: Let's Create Our First Agent Using smolagents](https://huggingface.co/learn/agents-course/unit1/tutorial)
+- [Hugging Face smolagents Documentation](https://huggingface.co/docs/smolagents/index)
+- [Ollama Official Website](https://ollama.com/)
+- [Gradio Official Website](https://www.gradio.app/)
 
 ## Acknowledgements
 
-- [Hugging Face Agents Course](https://huggingface.co/learn/agents-course)
-- [smolagents](https://github.com/huggingface/smolagents)
-- [Ollama](https://ollama.com/)
-- [Gradio](https://www.gradio.app/)
+Special thanks to Hugging Face for providing the Agents Course and the open-source `smolagents` framework, which served as the foundation for this learning project.
 
 ---
 
